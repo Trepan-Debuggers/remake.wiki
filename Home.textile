@@ -4,4 +4,4 @@ reporting, tracing, and a debugger.
 Here's what we got so far...
 
 * "ShowmeDo video":http://showmedo.com/videotutorials/video?name=linuxBernsteinMakeDebug1&fromSeriesID=40
-* "Debugger demo":remake-debug-demo.ogv
+* "Debugger demo":remake-debug-demo.ogv (complete with crickets in the background)
