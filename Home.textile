@@ -1,1 +1,7 @@
-Welcome to the remake wiki!
+Remake is a patched GNU Make 3.82 sources to add improved error
+reporting, tracing, and a debugger.
+
+Here's what we got so far...
+
+* "ShowmeDo video":http://showmedo.com/videotutorials/video?name=linuxBernsteinMakeDebug1&fromSeriesID=40
+* "Debugger demo":debug-demo.ogv
