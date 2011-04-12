@@ -1,5 +1,4 @@
-Remake is a patched GNU Make 3.82 sources to add improved error
-reporting, tracing, and a debugger.
+Remake is a patched GNU Make 3.82. It adds improved error reporting, tracing, and a debugger.
 
 Here's what we got so far...
 
