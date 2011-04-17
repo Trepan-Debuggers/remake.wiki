@@ -17,4 +17,4 @@ After putting this in, I realized it might be interesting just to list the targe
 
 This shows also the debugger prompts and has is a little cumbersome, so I added it as an option.
 
-Down the line, I will probably split off --targets from --tasks. The later will exclude targets without commands to remake the targets. For example with file names that are supposed to exist and are not derived from some other file would be excluded. Also I should exclude targets that match extensions like .c.o
+Down the line, I will probably split off --targets from --tasks. The later will exclude targets without commands to remake the targets. For example with file names that are supposed to exist and are not derived from some other file would be excluded. Also I should exclude targets that match extensions like _.c.o_
