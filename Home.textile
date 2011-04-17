@@ -4,3 +4,4 @@ Here's what we got so far...
 
 * "ShowmeDo video":http://showmedo.com/videotutorials/video?name=linuxBernsteinMakeDebug1&fromSeriesID=40
 * "Debugger demo":remake-debug-demo.ogv (complete with crickets in the background)
+* "Have you ever wanted _rake --tasks_ for GNU Make?":Ever-wanted-rake---tasks-for-GNU-Make%3F
