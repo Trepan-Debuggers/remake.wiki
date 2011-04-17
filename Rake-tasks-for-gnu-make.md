@@ -4,7 +4,7 @@ Well I have. So I added it.
 
     remake --targets
 
-shows a list of explicit target names. Implicit patterns such as those that have % in them are not in this list. As a nod to _rake_, "make --tasks" does the same thing.
+shows a list of explicit target names. Implicit patterns such as those that have % in them are not in this list. As a nod to _rake_, _remake --tasks_ does the same thing.
 
 Still in the list are file names which are likely to be boring and those extension-matching patterns. So if you want to exclude these from the list, try: 
 
