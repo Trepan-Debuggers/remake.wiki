@@ -6,7 +6,29 @@ Well I have. So I added it.
 
 shows a list of explicit target names that are defined by the makefile. Implicit patterns such as those that have % in them are not in this list, and built-in GNU Make default rules are not shown. As a nod to _rake_, _remake --tasks_ does the same thing but goes further and eliminates any target that doesn't have any associated commands. 
 
-Still in the list are file names which are likely to be boring and those extension-matching patterns. So if you want to exclude these from the list, try: 
+`rake` also provides a way to give descriptions to tasks that are shown with `rake -tasks`. So I've added the ability to do that in `remake` Makefiles as well. If you start a comment with `#: ` it will be used as a description for the next target. The command should be only one line long; only the last `#: ` before a command is used.
+
+Here is an example. Consider this Makefile
+
+    #: This is the main target
+    all: 
+  	echo all here
+
+    #: test things
+    check:
+	echo check here
+
+    #: Build distribution
+    dist:
+	echo dist here
+
+Running `remake --tasks` gives:
+
+    all         # This is the main target
+    check       # test things
+    dist        # Build distribution
+
+Still in the list given by with `remake --tasks` are file names which are likely to be boring and those extension-matching patterns. So if you want to exclude these from the list, try: 
 
     remake --tasks | grep -v '\.'
 
