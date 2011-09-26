@@ -3,6 +3,6 @@ Remake is a patched GNU Make 3.82. It adds improved error reporting, tracing, an
 Here's what we got so far...
 
 * "ShowmeDo video":http://showmedo.com/videotutorials/video?name=linuxBernsteinMakeDebug1&fromSeriesID=40
-* "Debugger demo":remake-debug-demo.ogv (complete with crickets in the background)
+* "Debugger demo":https://github.com/rocky/remake/wiki/remake-debug-demo.ogv (complete with crickets in the background)
 * "Have you ever wanted _rake --tasks_ for GNU Make?":https://github.com/rocky/remake/wiki/Rake-tasks-for-gnu-make
 * "Remake with ddd":https://github.com/rocky/remake/wiki/Remake-with-ddd (from a while ago)
