@@ -4,7 +4,7 @@ Although there's a full debugger here, most of the time I can get by using no op
 
 bc.    remake -x <other make options>
 
-But if you want the full debugger, use --debugger or -X:
+But if you want the full debugger, use @--debugger@ or @-X@:
 
 bc.    remake -X <other make options>
 
@@ -12,7 +12,7 @@ Also, if there is project and you want a list of "interesting" targets, try:
 
 bc.    remake --tasks
 
-Type @remake --help@ a list of options. See also http://bashdb.sourceforge.net/remake/
+Type @remake --help@ a list of options. See also the "Remake home page":http://bashdb.sourceforge.net/remake/
 
 Here's what we got so far...
 
