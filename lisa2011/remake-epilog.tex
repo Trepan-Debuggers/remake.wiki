@@ -1,0 +1,53 @@
+\subsection{History and Acknowledgments}
+
+The idea for a GNU Make debugger came about after I had completed a
+debugger for \emph{bash}\cite{bashdb} and realized that there was much
+more to debugging distribution building in \emph{autoconf} and
+\emph{automake} scripts than just the \emph{configure} script. So I
+first floated the idea in freshmeat forum\cite{freshmeat-autoconf}. A
+year later, in response to a challenge\cite{remake-dare}, I wrote the first code without much
+trouble.
+
+GNU Make already had a wealth of debugging information stored, so all
+that was needed was to keep track of a dependency stack and add calls
+to a REPL (read, eval, print loop) at appropriate times. Delving into
+the code to figure out the right times and places was the bulk of the
+hard work.
+
+One suggestion is to display a tree or subtree of targets, possibly as
+a graph. Unfortunately, GNU Make does not save a tree of
+targets. Instead, it grows the branch it needs as it traverses targets
+and removes it afterwards. In order to provide debugging, I had to
+extend the code to save information from the current target back to
+the goal target.
+
+So, some target actions can affect whether subsequent targets are
+up-to-date or not. To make things more complex, targets can be
+patterns that dynamically match the files created at run-time, and
+short of ``building'' the code, one can only give an approximation of
+existing dependencies.
+
+I would like to thank Calyxa D. Tokay for her constant encouragement,
+and Stuart Frankel for turning my jumble of ideas into a slightly more
+coherent and well-organized paper. Tthe anonymous reviewers' comments
+were very helpful.
+
+\subsection{Availability}
+
+The home page for this project is
+\url{http://bashdb.sourceforge.net/remake/}. Download links for source
+code can be found there.
+
+Yaroslav Halchenko has been providing Debian packages. The {\tt git} source
+repository is at:\\
+\url{https://github.com/rocky/remake}.
+
+{
+  \footnotesize 
+  \bibliographystyle{alpha}
+  \bibliography{local}
+}
+
+%%% Local Variables:
+%%% TeX-master: "master"
+%%% End:

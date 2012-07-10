@@ -1,0 +1,111 @@
+\subsection{remake --trace example}
+Here is a real-world example of tracing and then debugging.
+
+I made a change to the GNU Make source code and I wanted to make a new
+distribution. I ran the usual command that does this: 
+
+\begin{alltt}
+  \$ \textbf{make dist}
+  NEWS not updated; not releasing
+  make: *** [distdir] Error 1
+\end{alltt}
+
+It is not clear how NEWS needs to be
+updated, but more information might be available by consulting the rules for the \verb|distdir| target.
+
+Now let us run \emph{remake}:
+\begin{alltt}
+  \$ \textbf{remake dist}
+  NEWS not updated; not releasing
+  Makefile:887: *** [distdir] Error 1
+
+  #0  distdir at /tmp/remake/Makefile:887
+  #1  dist at /tmp/remake/Makefile:1004
+  Command-line invocation:
+    "remake dist"
+\end{alltt}
+
+This shows additional information: the line number inside the
+Makefile for target \verb|distdir| (887),  the target that
+got us to this one, and the command-line invocation.
+
+With standard \emph{make}, we could use the name of the target
+\verb|distdir| and search inside \verb|Makefile| for that, but frequently it
+might not be in the top-level Makefile. Instead, it might be in some
+recursive invocation or in a file included from the top-level
+Makefle. The traceback information and file names reduce the
+detective work needed.
+
+Now let us run \emph{remake} with tracing turned on:
+\begin{alltt}
+  \$ \textbf{remake --trace dist}
+  GNU Make 3.82+dbg-0.7.dev
+  ...
+  Reading makefiles...
+  Updating goal targets....
+    /tmp/remake/Makefile:1004	File `dist' does not exist.
+      /tmp/remake/Makefile:887	File `distdir' does not exist.
+      /tmp/remake/Makefile:887	Must remake target `distdir'.
+  \emph{to be continued...}
+\end{alltt}
+
+The indentation in the lines containing file name and line numbers
+gives target level nesting: target \verb|distdir| was asked to be
+remade because it is a dependency of target \verb|dist|. With this
+option, we show the dependency nesting as we build and traverse the
+tree. Without it, we show these only at the point of error, if there
+is one.
+
+\begin{alltt}
+  Invoking recipe from Makefile:888 to update target `distdir'.
+  ##>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+  case `sed 15q ./NEWS` in \verb|\|
+  *"3.82+dbg-0.7.dev"*) : ;; \verb|\|
+  *) \verb|\|
+    echo "NEWS not updated; not releasing" 1>\&2; \verb|\|
+    exit 1;; \verb|\|
+  esac
+  \verb|##<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<|
+  NEWS not updated; not releasing
+  Makefile:887: *** [distdir] Error 1
+
+  #0  distdir at /tmp/remake/Makefile:887
+  #1  dist at /tmp/remake/Makefile:1004
+  Command-line invocation:
+    "remake -x dist"
+\end{alltt}
+
+So finally we get the commands that were run to get that message,
+indicating which check was performed.
+
+Another difference between \emph{remake} and standard GNU Make is that
+\emph{remake} has 
+lines of the form:
+\begin{verbatim}
+  ##>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+  ##<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+\end{verbatim}
+These lines serve to separate shell commands about to be run from the
+output that they produce.
+
+In brief, the changes to GNU Make to improve tracing and error reporting
+are:
+
+\begin{itemize}
+\item The Makefile file name and the line inside this file are
+  reported when referring to a target
+\item On error:
+  \begin{itemize}
+  \item a stack of relevant targets is shown,
+    again with their locations 
+  \item the command invocation used to run \emph{make} is shown
+  \item an option allows for entering the debugger on error
+  \end{itemize}
+\item Shell input that is about to be run is separated from the output
+  in running that shell code
+\item a \verb|--tasks| option prints a list of interesting targets and any associated description line for each
+\end{itemize}
+
+%%% Local Variables:
+%%% TeX-master: "master"
+%%% End:

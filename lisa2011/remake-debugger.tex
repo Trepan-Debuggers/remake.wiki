@@ -1,0 +1,241 @@
+\subsection{remake --debugger example}
+
+The tracing described in the previous section will be enough for some
+purposes. But we can make the computer do more work to show us what is going
+on by using the built-in debugger.
+
+Why does \verb|README| appear when we run \verb|rake --tasks|~? We can
+ask the debugger to describe the target \verb|README|:
+
+\begin{alltt}
+  \$ \textbf{remake --debugger}
+  GNU Make 3.82+dbg-0.7.dev
+  Reading makefiles...
+  Updating makefiles....
+  -> (/tmp/remake/Makefile:477)
+  Makefile: Makefile.in config.status
+  remake<0> \textbf{target README}
+  README: README.template Makefile
+  #  Implicit rule search has not been done.
+  #  Implicit/static pattern stem: `README'
+  #  Modification time never checked.
+  #  File has not been updated.
+  #  Commands not yet started.
+  # automatic
+  # @ := README
+  # automatic
+  ...
+  # < := README.template
+  # automatic
+  ...
+  #  commands to execute (from `Makefile', line 1329):
+  rm -f \textit{\$@}
+  sed -e 's@\%VERSION\%@\$(VERSION)@g' \verb|\|
+      -e 's@\%PACKAGE\%@\$(PACKAGE)@g' \verb|\|
+      \textit{\$<} > \textit{\$@}
+  chmod a-w \textit{\$@}
+  remake<1> 
+\end{alltt}
+The file \verb|README| is created from \verb|README.template|. In the commands section, there are a number of
+expanded variables such as \verb|$@| and \verb|$<|. Earlier though, the values
+of the automatic variables \verb|@| and \verb|<| are shown; here they are \verb|README| and \verb|README.template|
+respectively. If, however, we want \emph{remake} to do the expansion when
+showing the commands, there is an option to the \verb|target| command
+for that:
+\begin{alltt}
+  remake<1> \textbf{target README expand}
+  README:
+  #  commands to execute (from `Makefile', line 1329):
+  rm -f \textit{README}
+  sed -e 's@\%VERSION\%@3.82+dbg-0.7.dev@g' \verb|\|
+      -e 's@\%PACKAGE\%@remake@g' \verb|\|
+      \textit{README.template} > \textit{README}
+  chmod a-w \textit{README}
+  remake<1> 
+\end{alltt}
+
+Although is is not immediately apparent, some expansion was done in
+showing the target and dependencies. Line 1328 in file \verb|Makefile|
+looks like this:
+\begin{verbatim}
+  $(TEMPLATES) : % : %.template Makefile
+\end{verbatim}
+
+The debugger command \verb|expand| can be used to get the expanded
+value of the variable \verb|TEMPLATES|:
+\begin{alltt}
+  remake<2> \textbf{expand TEMPLATES}
+  Makefile:1319 (origin: makefile) TEMPLATES := README README.DOS ...
+\end{alltt}
+
+Now we return to tracking down what was happening when we tried to run
+\verb|make dist|. Again we go into the debugger:
+\begin{alltt}
+  \$ \textbf{remake --debugger dist}
+  GNU Make 3.82+dbg-0.7.dev
+  ...
+  Reading makefiles...
+  Updating makefiles....
+  -> (/tmp/remake/Makefile:477)
+  Makefile: Makefile.in config.status
+\end{alltt}
+
+It appears that the first thing that is done is to check whether
+the Makefile itself is up to date. As before, we could list
+information from the target that we crashed on, \verb|distdir|.
+However instead let us run until the target:
+
+\begin{alltt}
+  remake<0> \textbf{continue distdir run}
+  Breakpoint 1 on target distdir: file Makefile, line 887.
+  Updating goal targets....
+    /tmp/remake/Makefile:1004	File `dist' does not exist.
+      /tmp/remake/Makefile:887	File `distdir' does not exist.
+  .. (/tmp/remake/Makefile:887)
+  distdir
+\end{alltt}
+
+There are three interesting points in time when updating a target:
+\begin{enumerate}
+\item   before checking dependencies of the target 
+\item   after checking but before running commands to update the target
+\item   after runnning commands when the target update is finished
+\end{enumerate}
+Adding \verb|run| to the end of \verb|continue distdir| causes us
+to stop after dependency checking.
+
+The debugger first stopped before dependency checking, as shown by an
+icon, the two-character arrow \verb|->|, so it lists the
+dependencies for the target. For the \verb|Makefile| target, they were
+\verb|Makefile.in| and \verb|config.status|. After continuing, it next
+stops dependency checking, so dependencies of the target are not
+automatically shown, unless explicitly requested with \verb|target|
+just as for the commands.
+
+A common problem in designing this kind of tool is trying to figure
+out how to cut down the amount of information shown. We usually do not
+want a list of all dependencies for \verb|distdir| here since that
+would include a list of all of the files in the distribution.  With
+the \verb|--tasks| option above, files without associated commands are
+dropped from the listing.
+
+Another indication that the debugger stopped after dependency checking
+is that the two-character icon is \verb|..| rather than \verb|->|. I
+try to use analogous \emph{gdb} commands when possible. Here, the \emph{gdb}-like
+command \verb|info program| makes the stopping place more explicit:
+\begin{alltt}
+  remake<3> \textbf{info program}
+  Starting directory `/tmp/remake'
+  Program invocation:
+  	remake  -X distdir
+  Recursion level: 0
+  Line 887 of "/tmp/remake/Makefile"
+  Program is stopped after rule-prerequisite checking.
+\end{alltt}
+
+At this point we can list the commands that are to be run next using
+the \verb|target| command, which shows information regarding a
+target. We will use variables that have been set up by GNU Make when
+giving a target name.  As we saw when listing variables for
+\verb|README|, \verb|@| is an automatically set variable containing
+the name of the current target. Since we have run to target
+\verb|distdir|, \verb|@| is set to that.
+
+\begin{alltt}
+  remake<1> \textbf{target @ commands}
+
+  distdir:
+  #  commands to execute (from `Makefile', line 888):
+  @case `sed 15q \textit{\$(srcdir)}/NEWS` in \verb|\|
+  *"\textit{\$(VERSION)}"*) : ;; \verb|\|
+  *) \verb|\|
+  echo "NEWS not updated; not releasing" 1>\verb|\&|2; \verb|\|
+  exit 1;; \verb|\|
+  esac
+  @list='\$(MANS)'; if test -n "\textit{\$\$list}"; then \verb|\|
+  list=`for p in \textit{\$\$list}; do \verb|\|
+  if test -f \textit{\$\$p}; then d=; else d="\textit{\$(srcdir)}/"; fi; \verb|\|
+  if test -f "\textit{\$\$d\$\$p}"; then echo "\textit{\$\$d\$\$p}"; else :; fi; done`; \verb|\|
+  .. about 90 other lines.
+\end{alltt}
+
+Makefile commands can be confusing because there are two sources for
+variables: GNU Make variables and POSIX-shell variables. Here we see
+things like \verb|$(VERSION)| which is a GNU make variable and
+\verb|$$p| which is the POSIX-shell variable \verb|$p|. An extra
+\verb|$| needs to be added in the Makefile. We can ask the debugger
+to expand all of the Makefile variables, but instead, let us write this
+code out to a file using the \verb|write| command:
+\begin{alltt}
+  remake<2> \textbf{write}
+  File "/tmp/distdir.sh" written.
+\end{alltt}
+
+We can use the \emph{bash} debugger \emph{bashdb} to debug the rest. 
+
+\begin{alltt}
+  remake<3> \textbf{quit}
+  remake: That's all, folks...
+  \$ \textbf{bashdb /tmp/distdir.sh}
+  bash debugger, bashdb, release 4.2-0.7
+ ...
+  (/tmp/distdir.sh:4):
+  4:	case `sed 15q ./NEWS` in \verb|\|
+  bashdb<3> \textbf{step}
+  (/tmp/distdir.sh:4):
+  4:	case `sed 15q ./NEWS` in \verb|\|
+  sed 15q ./NEWS
+\end{alltt}
+
+If we do not know what \verb|sed 15q ./NEWS|
+does, rather than look this up in a manual, we can let the debugger show
+us. The parentheses in the \emph{bashdb} prompt mean that we are
+inside a subshell, the backtick part of {\tt `sed 15q ./NEWS`}.
+
+A useful command I added not too long ago to the debuggers is \verb|eval|
+without any arguments. Here, it takes the line that is
+about to be run and runs it.
+
+\begin{alltt}
+  bashdb<(4)> \textbf{eval}
+  eval: sed 15q ./NEWS
+  Version 3.82+dbg-0.6
+  GNU make NEWS
+   History of user-visible changes.
+  28 July 2010
+  ...
+\end{alltt}
+
+One more step and we go to where we do not want to be: 
+\begin{alltt}
+  bashdb<(5)> \textbf{step}
+  (/tmp/distdir.sh:7):
+   7:	  echo "NEWS not updated; not releasing" 1>\&2; \verb|\|
+  bashdb<6> \textbf{list}
+   2:    #/tmp/remake/Makefile:887
+   3:    #cd /tmp/remake
+   4:    case `sed 15q ./NEWS` in \verb|\|
+   5:    *"3.82+dbg-0.7.dev"*) : ;; \verb|\|
+   6:    *) \verb|\|
+   7: =>   echo "NEWS not updated; not releasing" 1>\&2; \verb|\|
+   8:      exit 1;; \verb|\|
+   9:    esac
+  10:    @list='make.1'; if test -n "$list"; then \verb|\|
+  11:      list=`for p in $list; do \verb|\|
+  bashdb<7> 
+\end{alltt}
+
+What is wrong is that we were
+looking for \verb|3.82+dbg+0.7dev| inside the first 15 lines of the
+file NEWS and we did not find that. 
+
+The above example barely scratches the surface of what is available in
+both my GNU Make debugger and my POSIX shell debuggers.  There is
+extensive help inside the debuggers and in the online manuals
+\burl{http://bashdb.sourceforge.net/remake/remake.html/index.html} and
+\burl{http://bashdb.sourceforge.net/bashdb.html}.
+
+
+%%% Local Variables:
+%%% TeX-master: "master"
+%%% End:

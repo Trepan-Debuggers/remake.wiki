@@ -1,0 +1,98 @@
+\subsection{remake --tasks}
+A useful feature of Ruby's \emph{rake} program is that there is an option to
+print a list of ``tasks'' that one can perform. Tasks include things such as
+building the software, installing it, and running the tests.
+
+In {\em make} terminology, tasks are a subset of ``files'' or ``targets.''
+However in \emph{make}, we have to distinguish
+those files which are just supposed to be there in the source code from
+those that somehow get created; and many of the files that get
+created represent intermediate steps along the way to
+producing something larger. I find it good practice to borrow ideas from
+related tools, and I have added the \verb|--tasks| option from Ruby's
+\emph{rake.} This
+handles files in this way: if a target
+has a command to build it, then it is probably ``interesting'';
+conversely, if there are no commands to build a target, that is, it is only
+listed as a dependency, then it probably is not interesting---it is there only
+to support other targets, and when it changes, it triggers other
+targets to be remade. Also, if a rule is a default rule of
+\emph{make,} then it is probably not interesting. This would include
+things like the pattern rules for compiling a C program or extracting
+something from an archive or source-control system.  The same notion of
+``interesting'' is used in debugger stepping.
+
+Here is \verb|remake --tasks| for a typical Makefile system, using
+the \verb|Makefile| that comes with the GNU Make distribution.
+
+\begin{alltt}
+  \$ \textbf{remake --tasks}
+  .c.o
+  .c.obj
+  .dep_segment
+  CTAGS
+  ChangeLog
+  ...
+  NMakefile
+  README
+  ...
+  dist
+  dist-all
+  dist-bzip2
+  ...
+  upload-alpha
+  upload-ftp
+\end{alltt}
+
+When I first looked at the output and saw \verb|README| in this list
+of targets that have commands associated with them, I thought there
+must be a mistake, because \verb|README| is usually a distribution
+file.  So I broke out the debugger to check what was going on. The
+answer will become clear below, when I describe how to investigate
+targets with the debugger.
+
+Another piece of interesting information we learn from this output is
+that there is a way to make the \verb|ChangeLog| file, presumably from
+version control, and a way to make just the bzip2 tarball, or upload
+the distribution to the alpha and FTP sites.
+
+Additionally, targets can have a description added for them so that they
+appear when the \verb|--tasks| option is given. A description must
+consist of only one line and begins with \verb|#:|. Here is a
+\verb|Makefile| tagged this way:
+
+\begin{alltt}
+  #: Build everything
+  all:
+        perl Build --makefile_env_macros 1
+
+  #: Create distribution tarball
+  dist:
+        perl Build --makefile_env_macros 1 dist
+
+  #: Build and install package
+  install:
+        perl Build --makefile_env_macros 1 install
+
+  #: Create or update MANIFEST file
+  manifest:
+        perl Build --makefile_env_macros 1 manifest
+
+  #: Create or update manual pages
+  manpages:
+        perl Build --makefile_env_macros 1 manpages
+\end{alltt}
+
+When run with the \verb|--tasks| option we get: 
+
+\begin{alltt}
+  all           # Build everything
+  dist          # Create distribution tarball
+  install       # Build and install package
+  manifest	# Create or update MANIFEST file
+  manpages	# Create or update manual pages
+\end{alltt}
+
+%%% Local Variables:
+%%% TeX-master: "master"
+%%% End:

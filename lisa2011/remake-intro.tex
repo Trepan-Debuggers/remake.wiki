@@ -1,0 +1,50 @@
+\section{Remake}
+
+Autotools\cite{automake,autoconf} is still very popular as a framework
+for configuring and building open-source software. Since it is a
+collection of smaller tools, such as \emph{autoconf, automake,
+  libtool,} and \emph{m4,} debugging code that it generates can be difficult.
+
+When I wrote my first POSIX shell debugger for \emph{bash,} one of my initial
+goals was to be able to debug autotools {\em configure} scripts, and I
+was rather pleased when it worked. It required, however, writing a
+custom \emph{bash} module to read the 20,000 lines of shell script
+into an array much faster than \emph{bash} was able to. (This module
+  has since been incorporated into \emph{bash} as built-in function
+  \emph{readarray.})  It was only after completing this task that I
+realized a POSIX shell debugger was just one part of the bigger
+problem of debugging autotools script. Here, I describe the next step
+in that endeavor, adding debugging to GNU Make\cite{gnu-make,remake}. We will see how to use
+\emph{remake} and a POSIX shell debugger (the one for \emph{bash})
+together.
+
+Makefiles have been around for quite a while, and over time, largely
+through the success of \emph{automake}, they have gotten more complex.
+\emph{Make} can be somewhat opaque, but after writing the debugger component
+of \emph{remake,} I can
+usually solve \emph{make} problems very quickly and easily.
+
+In many programming languages, such as POSIX shell, Perl, Python, Ruby, and
+Lisp, type expressions or statements have interactive shells
+to see what happens when they run. Although GNU Make
+is every bit as dynamic as these other languages, currently there is
+no such interactive shell. But the debugger
+briefly described here can serve as a handy substitute.
+
+The programming language Ruby has a really interesting \emph{make}
+equivalent called \emph{rake}. (If you are writing something from
+scratch, please consider using both Ruby and \emph{rake}.) But systems
+administrators often find themselves using tools and code written by
+others, and much open-source software uses \emph{make}, via
+\emph{automake}. \emph{Make} is so pervasive that the reference
+implementations of Ruby use \emph{make} to build themselves.
+
+In keeping with my philosophy of trying to use the smallest hammer
+that will do the job, this paper shows some of the smallest changes of my
+forked version of GNU Make. When used in conjunction with one of my
+POSIX shell debuggers, you can dynamically debug commands issued by
+GNU Make into the POSIX shell.
+
+%%% Local Variables:
+%%% TeX-master: "master"
+%%% End:

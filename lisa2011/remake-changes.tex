@@ -1,0 +1,35 @@
+------------------ changes to make 
+
+I've made a couple of small changes to GNU make for better reporting
+and error tracking.  And most of the time when there is a problem,
+these by itself are enough to help me figure out what's wrong. 
+
+The simple changes are thus
+  - Shell input that is about to be run is separated from the output
+    in running that shell code
+  - The name of the make and the line inside the make file are reported
+    when referring to a target
+  - On error a stack of targets that was being considered is shown, again
+    with their locations. The command invocation used to run "make" is 
+    shown. 
+
+One might think the invocation is obvious, but often "make" is
+recursive, so the invocation for "make" is not the same as the
+invocation that kicked off the make process.
+
+The target trace output is something that appears when one hits an
+error in most programing languages. There it is called a "traceback"
+and of course programming languages have "call frames" rather than
+targets, but again the point is to make use of a well-proven common
+concept.
+   
+The above 3 simple changes by themselves are generally enough to help
+me solve GNU make problems.  But when that doesn't work, the next
+smallest hammer I use borrows an idea from POSIX shells: tracing.
+
+The basic idea is not that full interactivity of a debugger is not
+needed. Instead we just log important events which in this case are
+the targets which are considered. Makefiles can indicate shell
+commands which are not supposed to be echoed when they are run. In
+this mode though we override that and show the command.
+

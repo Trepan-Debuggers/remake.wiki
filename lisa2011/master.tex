@@ -1,0 +1,51 @@
+\documentclass[letterpaper,10pt]{article}
+\fontfamily{phv}\selectfont
+
+% \setlength{\headsep}{0in}
+% \setlength{\headheight}{0in}
+\setlength{\parindent}{0in}
+\setlength{\parskip}{11pt}
+\setlength{\textwidth}{6.5in}
+\setlength{\itemsep}{0in}
+% \setlength{\parsep}{0in}
+\setlength{\textheight}{9in}
+% \setlength{\topmargin}{0in}
+\setlength{\evensidemargin}{-0.1in}
+\setlength{\oddsidemargin}{-0.1in}
+\usepackage{hyperref}
+\usepackage{breakurl}
+\usepackage{layout}
+\usepackage{mathptmx}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage{alltt}
+\usepackage{usenix}
+
+\begin{document}
+\date{}
+\title{\Large \bf Debugging Makefiles with remake}
+\author{\rm Rocky Bernstein}
+\maketitle
+
+% Use the following at camera-ready time to suppress page numbers.
+% Comment it out when you first submit the paper for review.
+\thispagestyle{empty}
+
+%\include{abstract}
+\include{remake-intro}
+\include{remake-tasks}
+\include{remake-trace}
+\include{remake-debugger}
+\include{remake-epilog}
+
+% \layout
+% \include{emacs-dbgr}
+
+\end{document}
+
+%%% Local Variables: ***
+%%% TeX-master: "master"
+%%% eval: (load-library "tex") ***
+%%% eval: (latex-mode t) ***
+%%% eval: (longlines-mode t) ***
+%%% End: ***

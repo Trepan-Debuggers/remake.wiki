@@ -1,0 +1,18 @@
+-- POSIX shell debugger
+
+I'm not going to say much about the POSIX shell debuggers. I've
+written variants for bash, zsh and ksh.
+
+But in keeping with the theme of borrowing ideas from related areas,
+I'll mention that the command syntax is largely the same as gdb. So if
+you know one you'll feel comfortable -- I believe -- in the other and
+vice versa. The time you spend learning these debuggers can also be
+applied to reduced time in learning gdb.
+
+Another idea drawn from other debuggers, and this is done a lot in
+Python and Ruby, is to put an explicit call to the debugger in the
+source code. The POSIX shell debuggers are a bit slow. So by putting a
+call in at some point there is no overhead until the point it is needed.
+
+[example with configure]
+
