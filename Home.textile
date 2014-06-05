@@ -17,7 +17,7 @@ Type @remake --help@ a list of options. See also the "Remake home page":http://b
 Here's what we got so far...
 
 * "ShowmeDo video":http://showmedo.com/videotutorials/video?name=linuxBernsteinMakeDebug1&fromSeriesID=40
-* "Debugger demo":https://github.com/rocky/remake/wiki/remake-debug-demo.ogv (complete with crickets in the background)
+* "Debugger demo":https://vimeo.com/97397484 (complete with crickets in the background)
 * "Have you ever wanted _rake --tasks_ for GNU Make?":https://github.com/rocky/remake/wiki/Rake-tasks-for-gnu-make
 * "Remake with ddd":https://github.com/rocky/remake/wiki/Remake-with-ddd (from a while ago)
 * "LISA 2011 Conference Paper":https://github.com/rocky/remake/wiki/lisa2011/master.pdf
