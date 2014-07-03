@@ -1,0 +1,32 @@
+When remake enters it's REPL (Read-Eval-Print Loop), it reports where you are, and part of that is a two-character event icon:
+
+For example_:
+
+bc. $ remake -X Makefile
+GNU Make 3.82+dbg0.9
+Built for i686-pc-linux-gnu
+Copyright (C) 2010  Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+remake<0> s
+Reading makefiles...
+remake<1> s
+Updating makefiles....
+-> (/src/external-vcs/github/emacs-dbgr/Makefile:334)
+Makefile: Makefile.in config.status
+remake<2>
+
+Above '==->==' indicates we are before checking prerequisites. Below is a table of event icons and what they mean.
+
+|*icon*|*event*|
+|->|Before checking target prerequisites|
+|..|After checking target prerequisites|
+|<-|After running target commands|
+|\|\||oal updaed hit|
+|rd|Makefile Read encountered|
+|!!|Error encountered|
+|--|Ran a debugger step and it's not one of the above|
+|++|Ran a debugger step command and it's not one of the above|
+p|:o|Gave an explicit call to the debugger|
