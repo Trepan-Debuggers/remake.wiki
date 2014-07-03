@@ -24,9 +24,10 @@ Above '==->==' indicates we are before checking prerequisites. Below is a table 
 |->|Before checking target prerequisites|
 |..|After checking target prerequisites|
 |<-|After running target commands|
-|\|\||oal updaed hit|
 |rd|Makefile Read encountered|
 |!!|Error encountered|
 |--|Ran a debugger step and it's not one of the above|
 |++|Ran a debugger step command and it's not one of the above|
 p|:o|Gave an explicit call to the debugger|
+
+Finally, `||` means a goal target just finished updating.
