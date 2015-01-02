@@ -31,7 +31,7 @@ You can list all of the targets defined in a makefile with the `--targets` flag,
 ```
 
 For automake-generated Makefiles or many projects this list can get
-quite large, due to targets whose sole purpose is to record depencencies. So we define "interesting" targets as those that have commands associated with them, or are commented which is listed below. To get a list of interesting targets use the `--tasks` flag. The flag name is take from Ruby's Rake. 
+quite large. Some of this is due a large number of builtin targets and implicit targets. In some cases it is due to targets whose sole purpose is to record dependencies. So we define "interesting" targets as those that have commands associated with them, or are commented which is listed below. To get a list of interesting targets use the `--tasks` flag. The flag name is take from Ruby's Rake. 
 
 You can comment your Makefile putting a colon (:) after the comment sign (#) for example here is a commented Makefile taking from the top-level Makefile of *remake*: 
 
