@@ -1,0 +1,8 @@
+# From source tarball
+
+* Download tarball from sourceforge.net https://sourceforge.net/projects/bashdb/files/remake/
+* untar: `tar -xpf ...`
+* configure: `cd remake* && bash ./configure`
+* make: `make`
+* install: `make install`
+* test: `make check`
