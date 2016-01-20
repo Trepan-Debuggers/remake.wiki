@@ -20,7 +20,7 @@ When GNU Make is inside the *all* target, it will make a call to the
 debugger. The string after *debugger* is not used, but seems to be
 needed to get parsing right.
 
-Type `remake --help a list of options. See also the "Remake home page":http://bashdb.sourceforge.net/remake/
+Type `remake --help` to get a list of options. See also the "Remake home page":http://bashdb.sourceforge.net/remake/
 
 # Comments, Tasks and Targets
 
