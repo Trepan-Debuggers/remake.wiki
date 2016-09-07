@@ -1,4 +1,4 @@
-_Remake_ is an enhanced version of GNU Make 4.1 or 3.82. It adds improved error reporting, tracing, profiing and a debugger.
+_Remake_ is an enhanced version of GNU Make 4.1 or 3.82. It adds improved error reporting, tracing, profiling and a debugger.
 
 Here's what we got so far...
 
