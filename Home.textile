@@ -4,7 +4,7 @@ Here's what we got so far...
 
 * [[Features and Using]]
 * Videos:
-   1. "ShowmeDo video":http://showmedo.com/videotutorials/video?name=linuxBernsteinMakeDebug1&fromSeriesID=40 This is the first of two demos.
+   1. "ShowmeDo video":https://github.com/rocky/remake/wiki/linuxBernsteinMakeDebug1.flv This is the first of two demos.
    2. "Debugger demo":https://vimeo.com/97397484 This is the second of the demos (complete with crickets in the background).
 * "Have you ever wanted _rake --tasks_ for GNU Make?":https://github.com/rocky/remake/wiki/Rake-tasks-for-gnu-make
 * "Remake with ddd":https://github.com/rocky/remake/wiki/Remake-with-ddd (from a while ago)
