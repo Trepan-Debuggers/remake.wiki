@@ -1,0 +1,1 @@
+![Remake profiling itself. kqcachegrind display](https://github.com/rocky/remake/wiki/remake-profiled2.png)
