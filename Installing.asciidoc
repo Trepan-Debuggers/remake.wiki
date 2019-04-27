@@ -10,5 +10,5 @@
 * untar: `tar -xpf ...`
 * configure: `cd remake* && bash ./configure`
 * make: `make`
-* install: `make install`
+* install: `make install` (`sudo` if there is permission issue)
 * test: `make check`
