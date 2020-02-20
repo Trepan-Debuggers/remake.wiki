@@ -11,7 +11,7 @@ In other words, do not build off of the existing `remake-4-2` branch at `HEAD`.
 
 In the last paragraph, I put "rebase" in quotes because I don't necessarily mean using `git rebase`. For such largish changes that might be too difficult. 
 
-I start out with  a couple of `.gitignore` files so as to make sure the branch is there and has a couple of the new directories like `debugger` and `unittest`. 
+I start out with addiing from the `remake-4-2` branch a couple of `.gitignore` files so as to make sure the branch is there and has a couple of the new directories like `debugger` and `unittest`. 
 
 One big patch to look at to help guide you is the the overall diff's from GNU make 4.2 last to GNU make 4.3.
 
