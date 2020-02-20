@@ -17,9 +17,9 @@ One big patch to look at to help guide you is the the overall diff's from GNU ma
 
 Some things to keep in mind. 
 
-First , remake doesn't support VMS, Atari (although this may change), riscos, OS2, DOS (with or without EMX) or native MS Windows,
+First , remake doesn't support VMS, Atari (although, more on this below), riscos, OS2, DOS (with or without EMX) or native MS Windows,
 
-The reason for this is that I don't have the means to test or support such things. Also the code to support in GNU Make has been horrendous making already harder-to-read code in `jobs.c` and `makeint.h` harder.
+The reason for this is that I don't have the means to test or support such things. Also historically the code to support these OS's in GNU Make has been horrendous and not very well isolated. It makes already harder-to-read code in `jobs.c` and `makeint.h` harder.
 
 Second, although GNU Make code has always been a bit back-level in terms of using best practice C style and conventions, resist the temptation to try to fix this up. Eventually GNU Make does make forward progress, albeit at a snails pace, and invariablly the GNU make fixups will be different from those in you've decided on in remake. This adds additional work when the next release comes out.
 
