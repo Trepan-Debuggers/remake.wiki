@@ -13,11 +13,23 @@ In the last paragraph, I put "rebase" in quotes because I don't necessarily mean
 
 I start out with addiing from the `remake-4-2` branch a couple of `.gitignore` files so as to make sure the branch is there and has a couple of the new directories like `debugger` and `unittest`. 
 
+To simplify the process of patching from a new release of GNU Make to remake it can be done in stages. 
+
+In the beginning, it might be preferable to forget the debugger, and profiler and just focus on the stack-tracking changes which form the bulk of the changes and alas can't be isolated to a single module. 
+
+Or you might doit it the other way around and focus on the profiler first which is isolated, and then come back to the other stuff. 
+
+Also you probably want to leave out worrying about testing and the CI integration until later. 
+
+There will be a lot of stuff of the kind I think of as "administrative", code to build a tarball, pull in the language customization files (which is maintained independent of GNU Make) and so on. 
+
+More on to the big task of getting the tracing and calls to the debugger changed in GNU Make.
+
 One big patch to look at to help guide you is the the overall diff's from GNU make 4.2 last to GNU make 4.3.
 
 Some things to keep in mind. 
 
-First , remake doesn't support VMS, Atari (although, more on this below), riscos, OS2, DOS (with or without EMX) or native MS Windows,
+First, `remake` doesn't support VMS, Atari (although, more on this below), riscos, OS2, DOS (with or without EMX) or native MS Windows,
 
 The reason for this is that I don't have the means to test or support such things. Also historically the code to support these OS's in GNU Make has been horrendous and not very well isolated. It makes already harder-to-read code in `jobs.c` and `makeint.h` harder.
 
