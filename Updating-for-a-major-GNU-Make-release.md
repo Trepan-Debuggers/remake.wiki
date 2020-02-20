@@ -3,7 +3,7 @@ Periodically (about 2-4 years) GNU make comes out with a new major release. Here
 For concreteness, below we'll use the process to update from `remake` 4.2 to `remake` 4.3.
 
 Painful experience has shown that the right way to do this is to make two new branches:
-make-4-3 with the GNU make source, and another branch off ofthat remake-4-3. 
+make-4-3 with the GNU make source, and another branch off of that remake-4-3. 
 
 With the 'diff"s from `make-4-2 HEAD` to `remake-4-2 HEAD`, "rebase" them onto the `remake-4-3` branch. 
 
