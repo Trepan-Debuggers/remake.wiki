@@ -1,5 +1,3 @@
-# Introduction
-
 Periodically (about 2-4 years) GNU make comes out with a new major release. Here is the process to update `remake`.
 
 For concreteness, below we'll use the process to update from `remake` 4.2 to `remake` 4.3.
@@ -33,6 +31,6 @@ With respect to rebasing...
 
 Git is awesome and a really powerfull tool, but it helps if you keep in mind what's going on so you can use git to its full advantage.
 
-The remake git repostiory does not aim to capture the full GNU Make history. If you are interested in GNU Make version-control history, use GNU make's version control for that.
+The remake git repository does not aim to capture the full GNU Make history. If you are interested in GNU Make version-control history, use GNU make's version control for that.
 
 Also I am not interested in tracking the full remake version control history across major GNU Make/remake releases. When you go from remake-4-2 to remake-4-3, the only thing that matters is the entire set of changes as one big patch from the most recent remake-4-2 to get to the most-recent remake-4-3. Of course, if you are interested in the ins-an-outs of how you got from make-4-2 to remake-4-2 you can use the git history within the remake-4-2 branch. Having that history also be in the remake-4-3 branch is not interesting.
