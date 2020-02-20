@@ -27,8 +27,6 @@ Of course, if the back-leveness is in strictly remake code, such as in the debug
 
 More with respect to rebasing...
 
-With respect to rebasing...
-
 Git is awesome and a really powerfull tool, but it helps if you keep in mind what's going on so you can use git to its full advantage.
 
 The remake git repository does not aim to capture the full GNU Make history. If you are interested in GNU Make version-control history, use GNU make's version control for that.
