@@ -11,3 +11,4 @@ Here's what we got so far...
 * "Remake with ddd":https://github.com/rocky/remake/wiki/Remake-with-ddd (from a while ago)
 * "LISA 2011 Conference Paper":https://github.com/rocky/remake/wiki/lisa2011/master.pdf
 * [[Event Icons]]
+* [[Updating for a major GNU Make release]]
