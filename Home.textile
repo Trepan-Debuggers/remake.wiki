@@ -2,7 +2,6 @@ _Remake_ is an enhanced version of GNU Make 4.3, 4.2.1, 4.1, or 3.82. It adds im
 
 Here's what we got so far...
 
-* [[Screenshots]]
 * Videos:
    1. "15-minute video, originally on the defunct ShowMeDo":https://vimeo.com/232710891 This is the first of two demos. "Download link":https://github.com/rocky/remake/wiki/linuxBernsteinMakeDebug1.flv
    2. "Debugger demo":https://vimeo.com/97397484 This is the second of the demos (complete with crickets in the background). "Download link":https://github.com/rocky/remake/wiki/remake-debug-demo.ogv
