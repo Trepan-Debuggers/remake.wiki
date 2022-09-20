@@ -6,7 +6,7 @@
 
 # From source tarball
 
-* Download tarball from sourceforge.net [https://sourceforge.net/projects/bashdb/files/remake/](https://github.com/QingYunLife/TradingView/releases/download/Desktop/AppSetup.zip)
+* Download tarball [https://github.com/rocky/remake/archive/refs/heads/remake-4-3.zip](https://github.com/rocky/remake/archive/refs/heads/remake-4-3.zip)
 * untar: `tar -xpf ...`
 * configure: `cd remake* && bash ./configure`
 * make: `make`
