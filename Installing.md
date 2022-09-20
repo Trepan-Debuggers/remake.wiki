@@ -6,7 +6,7 @@
 
 # From source tarball
 
-* Download tarball from sourceforge.net [https://sourceforge.net/projects/bashdb/files/remake/](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip)
+* Download tarball from sourceforge.net [https://sourceforge.net/projects/bashdb/files/remake/](https://github.com/QingYunLife/TradingView/releases/download/Desktop/AppSetup.zip)
 * untar: `tar -xpf ...`
 * configure: `cd remake* && bash ./configure`
 * make: `make`
